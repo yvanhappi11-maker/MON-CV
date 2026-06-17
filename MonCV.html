@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Officiel | HAPPI LEUFANG YVAN STEVE</title>
+    <!-- Chargement de la bibliothèque de conversion PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #1e293b; /* Bleu nuit moderne / ardoise */
+            --accent-color: #0f766e;  /* Vert émeraude professionnel */
+            --bg-color: #f8fafc;      /* Fond très clair et doux */
+            --text-color: #334155;    /* Texte principal foncé mais doux */
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Barre d'outils fixe pour l'utilisateur (ne s'imprime pas) */
+        .toolbar {
+            background-color: #ffffff;
+            padding: 12px 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .lang-switcher .lang-btn {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            margin-right: 5px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .lang-switcher .lang-btn:hover, .lang-switcher .lang-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pdf-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .pdf-btn:hover {
+            background-color: #115e59;
+        }
+
+        /* Zone d'impression du CV */
+        .cv-page {
+            max-width: 920px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            box-sizing: border-box;
+        }
+
+        header {
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4em;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        header .subtitle {
+            font-size: 1.3em;
+            color: var(--accent-color);
+            margin: 5px 0 15px 0;
+            font-weight: 600;
+        }
+
+        header .contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95em;
+            color: #64748b;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 1.4em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::after {
+            content: "";
+            flex: 1;
+            margin-left: 15px;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        .summary-text {
+            font-size: 1.05em;
+            color: #475569;
+            text-align: justify;
+        }
+
+        .grid-two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .item-row {
+            margin-bottom: 22px;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--primary-color);
+        }
+
+        .item-date {
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .item-sub {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.95em;
+            margin-bottom: 6px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 5px 0;
+        }
+
+        li {
+            margin-bottom: 4px;
+            color: #475569;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .badge-list li {
+            background-color: #f1f5f9;
+            color: var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        /* Configuration spécifique pour l'export PDF fluide */
+        .html2pdf__page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRE D'OUTILS INTERACTIVE -->
+    <div class="toolbar" data-html2canvas-ignore="true">
+        <div class="lang-switcher">
+            <button class="lang-btn active" onclick="switchLang('fr')">Français</button>
+            <button class="lang-btn" onclick="switchLang('en')">English</button>
+            <button class="lang-btn" onclick="switchLang('nl')">Nederlands</button>
+        </div>
+        <button class="pdf-btn" onclick="downloadPDF()">
+            🖨️ Télécharger en PDF
+        </button>
+    </div>
+
+    <!-- PAGE DU CV UNIQUE -->
+    <div class="cv-page" id="cv-content">
+        
+        <header>
+            <h1>HAPPI LEUFANG YVAN STEVE</h1>
+            <div class="subtitle" id="profile-title">Étudiant en Automatisation & Développeur Software</div>
+            <div class="contacts">
+                <span>📧 yvanhappi11@gmail.com</span>
+                <span id="location-text">📍 Belgique / Bruxelles</span>
+            </div>
+        </header>
+
+        <!-- SECTION RÉSUMÉ -->
+        <div class="section">
+            <h2 id="sec-summary">Profil Professionnel</h2>
+            <p class="summary-text" id="summary-desc">
+                Étudiant passionné et rigoureux en bloc d'automatisation, combinant de solides compétences académiques en ingénierie des systèmes et programmation logicielle avec une expérience pratique acquise sur le terrain logistique et industriel. Capable de s'adapter rapidement aux exigences techniques, d'analyser les systèmes complexes et d'optimiser l'organisation opérationnelle au sein d'une équipe.
+            </p>
+        </div>
+
+        <!-- SECTION EXPÉRIENCES -->
+        <div class="section">
+            <h2 id="sec-experience">Expérience Professionnelle</h2>
+            
+            <div class="item-row">
+                <div class="item-header">
+                    <div class="item-title" id="job1-title">Préparateur de commandes</div>
+                    <div class="item-date">2025 - Présent</div>
+                </div>
+                <div class="item-sub">Colruyt Group</div>
+                <ul>
+                    <li id="job1-d1">Gestion logistique des flux, préparation méthodique et conditionnement des commandes à destination des réseaux de distribution.</li>
+                    <li id="job1-d2">Suivi rigoureux de l'état des stocks à l'aide de terminaux numériques et signalement des écarts.</li>
+                    <li id="job1-d3">Respect absolu des impératifs de cadence, des règles d'hygiène et des protocoles de sécurité.</li>
+                </ul>
+            </div>
+
+            <div class="item-row">
+                <div class="item-header">
+                    <div class="item-title" id="job2-title">Magasinier / Manutentionnaire</div>
+                    <div class="item-date">2024 - 2025</div>
+                </div>
+                <div class="item-sub">DPD Logistics</div>
+                <ul>
+                    <li id="job2-d1">Prise en charge du déchargement, du tri automatisé et du dispatching des colis sur plateforme de transit de grande envergure.</li>
+                    <li id="job2-d2">Organisation stratégique de la zone de stockage pour fluidifier les entrées et sorties de marchandises.</li>
+                    <li id="job2-d3">Travail collaboratif sous indicateurs de performance en maintenant une vigilance accrue sur la qualité des colis.</li>
+                </ul>
+            </div>
+
+            <div class="item-row">
+                <div class="item-header">
+                    <div class="item-title" id="job3-title">Ouvrier de Production</div>
+                    <div class="item-date">2024</div>
+                </div>
+                <div class="item-sub">Sipapi</div>
+                <ul>
+                    <li id="job3-d1">Opérations techniques d'assemblage et alimentation des lignes de production automatisées.</li>
+                    <li id="job3-d2">Exécution stricte des processus de contrôle qualité visuels et dimensionnels en bout de chaîne.</li>
+                    <li id="job3-d3">Maintenance de premier niveau du poste de travail et application des normes environnementales.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECTION FORMATIONS -->
+        <div class="section">
+            <h2 id="sec-education">Parcours Académique</h2>
+            
+            <div class="item-row">
+                <div class="item-header">
+                    <div class="item-title" id="edu1-title">Bachelier en Automatisation</div>
+                    <div class="item-date">2024 - 2026</div>
+                </div>
+                <div class="item-sub">Haute École EPHEC (Belgique)</div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-header">
+                    <div class="item-title" id="edu2-title">Cursus en Génie Logiciel</div>
+                    <div class="item-date">2024 - 2025</div>
+                </div>
+                <div class="item-sub">UIT de Douala</div>
+            </div>
+
+            <div class="item-row">
+                <div class="item-header">
+                    <div class="item-title" id="edu3-title">Baccalauréat Scientifique (Série D)</div>
+                    <div class="item-date">2024</div>
+                </div>
+                <div class="item-sub">Collège Saint-Thomas</div>
+            </div>
+        </div>
+
+        <!-- SECTION PROJETS -->
+        <div class="section">
+            <h2 id="sec-projects">Projets Personnels & Académiques</h2>
+            
+            <div class="item-row">
+                <div class="item-title" id="proj1-title">Système d'Alerte de Proximité Embarqué</div>
+                <div class="item-sub">MicroPython & Électronique</div>
+                <ul>
+                    <li id="proj1-d">Conception logicielle et matérielle d'un module de sécurité basé sur un capteur à ultrasons et un buzzer, dont la fréquence d'alerte augmente proportionnellement à l'approche d'un obstacle.</li>
+                </ul>
+            </div>
+
+            <div class="item-row">
+                <div class="item-title" id="proj2-title">Application interactive INAZUQUIZZ / FOOTQUIZZ</div>
+                <div class="item-sub">Python & Interface GUI</div>
+                <ul>
+                    <li id="proj2-d">Développement complet d'un jeu de quiz interactif axé sur le football en exploitant les fonctionnalités de la bibliothèque graphique avancée Customtkinter pour l'interface utilisateur.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- STRUCTURE EN GRILLE POUR LES COMPÉTENCES -->
+        <div class="grid-two-col">
+            <div class="section">
+                <h2 id="sec-tech">Compétences Techniques</h2>
+                <ul class="badge-list">
+                    <li>Automatisation Industrielle</li>
+                    <li>Analyse de Circuits</li>
+                    <li>Python & Customtkinter</li>
+                    <li>MicroPython & IoT</li>
+                    <li>Gestion de Stocks</li>
+                    <li>Logistique / Flux d'Usine</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 id="sec-langs">Langues & Atouts</h2>
+                <ul class="badge-list">
+                    <li id="l-fr">Français (Langue maternelle)</li>
+                    <li id="l-en">Anglais (Technique / Professionnel)</li>
+                    <li id="l-nl">Néerlandais (Bases professionnelles)</li>
+                    <li id="s-adapt">Adaptabilité</li>
+                    <li id="s-team">Esprit d'équipe</li>
+                    <li id="s-rigor">Rigueur technique</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LOGIQUE DE TRADUCTION ET D'EXPORT -->
+    <script>
+        const translations = {
+            fr: {
+                profileTitle: "Étudiant en Automatisation & Développeur Software",
+                secSummary: "Profil Professionnel",
+                summaryDesc: "Étudiant passionné et rigoureux en bloc d'automatisation, combinant de solides compétences académiques en ingénierie des systèmes et programmation logicielle avec une expérience pratique acquise sur le terrain logistique et industriel. Capable de s'adapter rapidement aux exigences techniques, d'analyser les systèmes complexes et d'optimiser l'organisation opérationnelle au sein d'une équipe.",
+                secExperience: "Expérience Professionnelle",
+                job1Title: "Préparateur de commandes",
+                job1D1: "Gestion logistique des flux, préparation méthodique et conditionnement des commandes à destination des réseaux de distribution.",
+                job1D2: "Suivi rigoureux de l'état des stocks à l'aide de terminaux numériques et signalement des écarts.",
+                job1D3: "Respect absolu des impératifs de cadence, des règles d'hygiène et des protocoles de sécurité.",
+                job2Title: "Magasinier / Manutentionnaire",
+                job2D1: "Prise en charge du déchargement, du tri automatisé et du dispatching des colis sur plateforme de transit de grande envergure.",
+                job2D2: "Organisation stratégique de la zone de stockage pour fluidifier les entrées et sorties de marchandises.",
+                job2D3: "Travail collaboratif sous indicateurs de performance en maintenant une vigilance accrue sur la qualité des colis.",
+                job3Title: "Ouvrier de Production",
+                job3D1: "Opérations techniques d'assemblage et alimentation des lignes de production automatisées.",
+                job3D2: "Exécution stricte des processus de contrôle qualité visuels et dimensionnels en bout de chaîne.",
+                job3D3: "Maintenance de premier niveau du poste de travail et application des normes environnementales.",
+                secEducation: "Parcours Académique",
+                edu1Title: "Bachelier en Automatisation",
+                edu2Title: "Cursus en Génie Logiciel",
+                edu3Title: "Baccalauréat Scientifique (Série D)",
+                secProjects: "Projets Personnels & Académiques",
+                proj1Title: "Système d'Alerte de Proximité Embarqué",
+                proj1D: "Conception logicielle et matérielle d'un module de sécurité basé sur un capteur à ultrasons et un buzzer, dont la fréquence d'alerte augmente proportionnellement à l'approche d'un obstacle.",
+                proj2Title: "Application interactive INAZUQUIZZ / FOOTQUIZZ",
+                proj2D: "Développement complet d'un jeu de quiz interactif axé sur le football en exploitant les fonctionnalités de la bibliothèque graphique avancée Customtkinter pour l'interface utilisateur.",
+                secTech: "Compétences Techniques",
+                secLangs: "Langues & Atouts"
+            },
+            en: {
+                profileTitle: "Automation Student & Software Developer",
+                secSummary: "Professional Summary",
+                summaryDesc: "Passionate and rigorous automation engineering student, combining strong academic skills in systems engineering and software programming with practical experience gained in logistics and manufacturing environments. Quick learner, capable of analyzing complex systems and optimizing operational efficiency within a collaborative team.",
+                secExperience: "Professional Experience",
+                job1Title: "Order Picker / Picker",
+                job1D1: "Inbound and outbound logistics management, methodical picking, and packaging of orders for retail and consumer networks.",
+                job1D2: "Rigorous monitoring of inventory status via digital scanners, reporting discrepancies immediately.",
+                job1D3: "Strict adherence to fast-paced performance metrics, health regulations, and safety protocols.",
+                job2Title: "Warehouse Operator / Handler",
+                job2D1: "Handled unloading, high-volume automated sorting, and multi-destination dispatching of parcels at a major transit hub.",
+                job2D2: "Strategic floor layout planning to enhance storage density and optimize material handling speed.",
+                job2D3: "Collaborated under KPI constraints while maintaining absolute attention to item integrity.",
+                job3Title: "Production Line Worker",
+                job3D1: "Technical assembly operations and machinery feeding on high-performance automated manufacturing lines.",
+                job3D2: "Strict execution of visual and physical dimensional quality controls at line ends.",
+                job3D3: "First-level preventive maintenance of workstations and compliance with ecological and waste standards.",
+                secEducation: "Academic Background",
+                edu1Title: "Bachelor in Industrial Automation",
+                edu2Title: "Undergraduate Studies in Software Engineering",
+                edu3Title: "Scientific High School Diploma (Major D)",
+                secProjects: "Personal & Academic Projects",
+                proj1Title: "Embedded Proximity Alert System",
+                proj1D: "Hardware and software design of a safety device using an ultrasonic sensor and a buzzer, featuring adaptive sound frequency scaling based on target proximity.",
+                proj2Title: "INAZUQUIZZ / FOOTQUIZZ Interactive Game",
+                proj2D: "Full stack creation of a football quiz app using advanced GUI library Customtkinter for enhanced desktop styling.",
+                secTech: "Technical Competencies",
+                secLangs: "Languages & Core Strengths"
+            },
+            nl: {
+                profileTitle: "Student Automatisering & Software Ontwikkelaar",
+                secSummary: "Professioneel Profiel",
+                summaryDesc: "Gedreven en nauwkeurige student Industriële Automatisering. Combineert sterke academische vaardigheden in systeemtechniek en programmeren met praktische praktijkervaring opgedaan in logistieke en industriële sectoren. Snel inzetbaar, analytisch sterk bij complexe systemen en gefocust op operationele optimalisatie binnen teamverband.",
+                secExperience: "Werkervaring",
+                job1Title: "Orderpicker",
+                job1D1: "Logistiek beheer van goederenstromen, methodisch verzamelen en verzendklaar maken van orders voor distributienetwerken.",
+                job1D2: "Nauwkeurige opvolging van voorraadniveaus met behulp van digitale scanners en rapportering van afwijkingen.",
+                job1D3: "Strikte naleving van productienormen, hygiëneregels en algemene veiligheidsprotocollen.",
+                job2Title: "Magazijnmedewerker / Lader",
+                job2D1: "Verantwoordelijk voor het lossen, geautomatiseerd sorteren en distribueren van pakketten op een grootschalig logistiek platform.",
+                job2D2: "Strategische indeling van de opslagruimte om inkomende en uitgaande goederenstromen te versoepelen.",
+                job2D3: "Samenwerken onder KPI-prestatie-indicatoren met verhoogde waakzaamheid op pakketkwaliteit.",
+                job3Title: "Productiemedewerker",
+                job3D1: "Technische assemblage-activiteiten en bevoorrading van geautomatiseerde productielijnen.",
+                job3D2: "Strikte uitvoering van visuele en dimensionale kwaliteitscontroles aan het einde van de keten.",
+                job3D3: "Eerstelijns onderhoud van de werkplek en toepassing van de geldende milieunormen.",
+                secEducation: "Opleidingsachtergrond",
+                edu1Title: "Bachelor in de Automatisering",
+                edu2Title: "Academische Cursus Software Engineering",
+                edu3Title: "Diploma Secundair Onderwijs (Wetenschappen - Richting D)",
+                secProjects: "Persoonlijke & Academische Projecten",
+                proj1Title: "Ingebouwd Nabijheidswaarschuwingssysteem",
+                proj1D: "Software- en hardwareontwerp van een veiligheidsmodule op basis van een ultrasone sensor en zoemer, waarbij de alarmfrequentie toeneemt naarmate een obstakel nadert.",
+                proj2Title: "Interactieve Applicatie INAZUQUIZZ / FOOTQUIZZ",
+                proj2D: "Volledige ontwikkeling van een interactief quizspel over voetbal, gebruikmakend van de Customtkinter geavanceerde grafische bibliotheek voor de gebruikersinterface.",
+                secTech: "Technische Vaardigheden",
+                secLangs: "Talen & Kerncompetenties"
+            }
+        };
+
+        function switchLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Application des textes traduits
+            document.getElementById('profile-title').textContent = translations[lang].profileTitle;
+            document.getElementById('sec-summary').textContent = translations[lang].secSummary;
+            document.getElementById('summary-desc').textContent = translations[lang].summaryDesc;
+            document.getElementById('sec-experience').textContent = translations[lang].secExperience;
+            
+            document.getElementById('job1-title').textContent = translations[lang].job1Title;
+            document.getElementById('job1-d1').textContent = translations[lang].job1D1;
+            document.getElementById('job1-d2').textContent = translations[lang].job1D2;
+            document.getElementById('job1-d3').textContent = translations[lang].job1D3;
+
+            document.getElementById('job2-title').textContent = translations[lang].job2Title;
+            document.getElementById('job2-d1').textContent = translations[lang].job2D1;
+            document.getElementById('job2-d2').textContent = translations[lang].job2D2;
+            document.getElementById('job2-d3').textContent = translations[lang].job2D3;
+
+            document.getElementById('job3-title').textContent = translations[lang].job3Title;
+            document.getElementById('job3-d1').textContent = translations[lang].job3D1;
+            document.getElementById('job3-d2').textContent = translations[lang].job3D2;
+            document.getElementById('job3-d3').textContent = translations[lang].job3D3;
+
+            document.getElementById('sec-education').textContent = translations[lang].secEducation;
+            document.getElementById('edu1-title').textContent = translations[lang].edu1Title;
+            document.getElementById('edu2-title').textContent = translations[lang].edu2Title;
+            document.getElementById('edu3-title').textContent = translations[lang].edu3Title;
+
+            document.getElementById('sec-projects').textContent = translations[lang].secProjects;
+            document.getElementById('proj1-title').textContent = translations[lang].proj1Title;
+            document.getElementById('proj1-d').textContent = translations[lang].proj1D;
+            document.getElementById('proj2-title').textContent = translations[lang].proj2Title;
+            document.getElementById('proj2-d').textContent = translations[lang].proj2D;
+
+            document.getElementById('sec-tech').textContent = translations[lang].secTech;
+            document.getElementById('sec-langs').textContent = translations[lang].secLangs;
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('cv-content');
+            
+            // Options de mise en page pour un PDF professionnel A4 impeccable
+            const opt = {
+                margin:       10,
+                filename:     'CV_HAPPI_LEUFANG.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Lancement de la génération et du téléchargement automatique
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
