@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon CV</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #333;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+  }
+  .photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+    background: #ddd;
+  }
+  header h1 { font-size: 2.5em; margin-bottom: 10px; }
+  .lang-switch { text-align: center; margin: 20px 0; }
+  .lang-switch button {
+    background: white; border: none; padding: 10px 20px;
+    margin: 5px; border-radius: 25px; cursor: pointer;
+    font-weight: bold; transition: 0.3s;
+  }
+  .lang-switch button:hover { background: #ffd700; }
+  .lang-switch button.active { background: #ffd700; }
+  .container {
+    max-width: 800px; margin: 0 auto 40px; background: white;
+    border-radius: 15px; padding: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  h2 {
+    color: #667eea; border-bottom: 3px solid #667eea;
+    padding-bottom: 8px; margin: 25px 0 15px;
+  }
+  .job {
+    background: #f7f7ff; padding: 15px 20px;
+    border-left: 5px solid #764ba2; border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  .job h3 { color: #764ba2; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill {
+    background: #667eea; color: white; padding: 8px 16px;
+    border-radius: 20px; font-size: 0.9em;
+  }
+  .contact p { margin: 8px 0; }
+  .contact a { color: #667eea; text-decoration: none; }
+  .cv-link {
+    display: inline-block; background: #667eea; color: white;
+    padding: 12px 25px; border-radius: 25px; text-decoration: none;
+    margin-top: 15px; transition: 0.3s;
+  }
+  .cv-link:hover { background: #764ba2; }
+  footer { text-align: center; color: white; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Remplacez le src ci-dessous par le lien de votre photo -->
+  <img src="VOTRE_PHOTO_ICI.jpg" alt="Ma photo" class="photo" onerror="this.src='https://via.placeholder.com/150?text=Photo'">
+  <h1 id="title">Mon CV</h1>
+  <p id="subtitle">Bienvenue sur mon profil professionnel</p>
+</header>
+
+<div class="lang-switch">
+  <button onclick="setLang('fr')" id="btn-fr" class="active">🇫🇷 Français</button>
+  <button onclick="setLang('en')" id="btn-en">🇬🇧 English</button>
+  <button onclick="setLang('nl')" id="btn-nl">🇳🇱 Nederlands</button>
+</div>
+
+<div class="container">
+  <h2 id="about-title">À propos de moi</h2>
+  <p id="about-text"></p>
+
+  <h2 id="exp-title">Expériences professionnelles</h2>
+  <div class="job"><h3>Colruyt</h3><p id="job1"></p></div>
+  <div class="job"><h3>DPD</h3><p id="job2"></p></div>
+  <div class="job"><h3>Sipapi</h3><p id="job3"></p></div>
+
+  <h2 id="skills-title">Compétences</h2>
+  <div class="skills">
+    <span class="skill" id="skill1"></span>
+    <span class="skill" id="skill2"></span>
+    <span class="skill" id="skill3"></span>
+    <span class="skill" id="skill4"></span>
+  </div>
+
+  <h2 id="lang-title">Langues</h2>
+  <div class="skills">
+    <span class="skill">🇫🇷 Français</span>
+    <span class="skill">🇬🇧 English</span>
+    <span class="skill">🇳🇱 Nederlands</span>
+  </div>
+
+  <h2 id="cv-title">Mon CV complet</h2>
+  <p id="cv-text"></p>
+  <a href="VOTRE_LIEN_CV_ICI.pdf" class="cv-link" id="cv-button" target="_blank">📄 Télécharger mon CV</a>
+
+  <h2 id="contact-title">Contact</h2>
+  <div class="contact">
+    <p id="contact-email">📧 Email : votre.email@exemple.com</p>
+    <p id="contact-phone">📱 Téléphone : +32 000 00 00 00</p>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2024 - Mon CV</p>
+</footer>
+
+<script>
+const translations = {
+  fr: {
+    title: "Mon CV", subtitle: "Bienvenue sur mon profil professionnel",
+    aboutTitle: "À propos de moi",
+    aboutText: "Travailleur motivé et polyvalent, avec de l'expérience dans la logistique et la préparation de commandes. Sérieux, ponctuel et dynamique.",
+    expTitle: "Expériences professionnelles",
+    job1: "Je travaille chez Colruyt en tant que préparateur de commandes.",
+    job2: "Je travaille chez DPD en tant que magasinier.",
+    job3: "Je travaille chez Sipapi.",
+    skillsTitle: "Compétences",
+    skill1: "Préparation de commandes", skill2: "Gestion de stock",
+    skill3: "Travail d'équipe", skill4: "Rigueur",
+    langTitle: "Langues",
+    cvTitle: "Mon CV complet",
+    cvText: "Cliquez ci-dessous pour consulter ou télécharger mon CV complet.",
+    cvButton: "📄 Télécharger mon CV",
+    contactTitle: "Contact",
+    contactEmail: "📧 Email : votre.email@exemple.com",
+    contactPhone: "📱 Téléphone : +32 000 00 00 00"
+  },
+  en: {
+    title: "My CV", subtitle: "Welcome to my professional profile",
+    aboutTitle: "About me",
+    aboutText: "Motivated and versatile worker with experience in logistics and order picking. Serious, punctual and dynamic.",
+    expTitle: "Professional Experience",
+    job1: "I work at Colruyt as an order picker.",
+    job2: "I work at DPD as a warehouse worker.",
+    job3: "I work at Sipapi.",
+    skillsTitle: "Skills",
+    skill1: "Order picking", skill2: "Stock management",
+    skill3: "Teamwork", skill4: "Rigor",
+    langTitle: "Languages",
+    cvTitle: "My full CV",
+    cvText: "Click below to view or download my full CV.",
+    cvButton: "📄 Download my CV",
+    contactTitle: "Contact",
+    contactEmail: "📧 Email: your.email@example.com",
+    contactPhone: "📱 Phone: +32 000 00 00 00"
+  },
+  nl: {
+    title: "Mijn CV", subtitle: "Welkom op mijn professioneel profiel",
+    aboutTitle: "Over mij",
+    aboutText: "Gemotiveerde en veelzijdige werknemer met ervaring in logistiek en orderpicking. Serieus, stipt en dynamisch.",
+    expTitle: "Beroepservaring",
+    job1: "Ik werk bij Colruyt als orderpicker.",
+    job2: "Ik werk bij DPD als magazijnier.",
+    job3: "Ik werk bij Sipapi.",
+    skillsTitle: "Vaardigheden",
+    skill1: "Orderpicking", skill2: "Voorraadbeheer",
+    skill3: "Teamwerk", skill4: "Nauwkeurigheid",
+    langTitle: "Talen",
+    cvTitle: "Mijn volledige CV",
+    cvText: "Klik hieronder om mijn volledige CV te bekijken of te downloaden.",
+    cvButton: "📄 Download mijn CV",
+    contactTitle: "Contact",
+    contactEmail: "📧 E-mail: jouw.email@voorbeeld.com",
+    contactPhone: "📱 Telefoon: +32 000 00 00 00"
+  }
+};
+
+function setLang(lang) {
+  const t = translations[lang];
+  document.getElementById('title').textContent = t.title;
+  document.getElementById('subtitle').textContent = t.subtitle;
+  document.getElementById('about-title').textContent = t.aboutTitle;
+  document.getElementById('about-text').textContent = t.aboutText;
+  document.getElementById('exp-title').textContent = t.expTitle;
+  document.getElementById('job1').textContent = t.job1;
+  document.getElementById('job2').textContent = t.job2;
+  document.getElementById('job3').textContent = t.job3;
+  document.getElementById('skills-title').textContent = t.skillsTitle;
+  document.getElementById('skill1').textContent = t.skill1;
+  document.getElementById('skill2').textContent = t.skill2;
+  document.getElementById('skill3').textContent = t.skill3;
+  document.getElementById('skill4').textContent = t.skill4;
+  document.getElementById('lang-title').textContent = t.langTitle;
+  document.getElementById('cv-title').textContent = t.cvTitle;
+  document.getElementById('cv-text').textContent = t.cvText;
+  document.getElementById('cv-button').textContent = t.cvButton;
+  document.getElementById('contact-title').textContent = t.contactTitle;
+  document.getElementById('contact-email').textContent = t.contactEmail;
+  document.getElementById('contact-phone').textContent = t.contactPhone;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + lang).classList.add('active');
+}
+setLang('fr');
+</script>
+
+</body>
+</html>
